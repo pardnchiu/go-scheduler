@@ -1,7 +1,7 @@
-最後更新：2026-10-07
+最後更新：2026-12-06
 
 > [!NOTE]
-> 此 README 由 [SKILL](https://github.com/agenvoy/skill-readme-generate) 生成，英文版請參閱 [這裡](../README.md)。
+> 此 README 由 [SKILL](https://github.com/agenvoy/skill-readme-generate) 生成。
 
 ---
 
@@ -12,13 +12,20 @@
 <p align="center">
 <a href="https://pkg.go.dev/github.com/pardnchiu/go-scheduler/core"><img src="https://img.shields.io/badge/GO-REFERENCE-blue?include_prereleases&style=for-the-badge" alt="Go Reference"></a>
 <a href="https://github.com/pardnchiu/go-scheduler/releases"><img src="https://img.shields.io/github/v/tag/pardnchiu/go-scheduler?include_prereleases&style=for-the-badge" alt="Release"></a>
-<a href="../LICENSE"><img src="https://img.shields.io/github/license/pardnchiu/go-scheduler?include_prereleases&style=for-the-badge" alt="License"></a><br>
-<a href="https://github.com/avelino/awesome-go"><img src="https://awesome.re/mentioned-badge.svg" height="40" alt="Mentioned in Awesome Go"></a>
+<a href="../LICENSE"><img src="https://img.shields.io/github/license/pardnchiu/go-scheduler?include_prereleases&style=for-the-badge" alt="License"></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/avelino/awesome-go"><img src="https://awesome.re/mentioned-badge.svg" height="32" alt="Mentioned in Awesome Go"></a>
+</p>
+
+<p align="center">
+<a href="../README.md">English</a> · <strong>繁體中文</strong> · <a href="./README.ja.md">日本語</a> · <a href="./README.ko.md">한국어</a> · <a href="https://go-scheduler.pardn.io">文件</a>
 </p>
 
 ---
 
-> Go 定時任務排程函式庫，具備任務依賴鏈、執行逾時控制與優雅關閉
+> Go Cron 排程器函式庫，支援 crontab 式五欄位語法、前置任務 Stop／Skip 策略、執行逾時控制與優雅關閉
 
 ## 目錄
 

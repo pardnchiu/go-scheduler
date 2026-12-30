@@ -1,6 +1,6 @@
 # go-scheduler - Documentation
 
-Last updated: 2026-10-07
+Last updated: 2026-12-30
 
 > Back to [README](../README.md)
 
@@ -99,6 +99,7 @@ specs := map[string]func() error{
 	"30 9 * * 1-5":    sendReport,  // 09:30 Monday to Friday
 	"*/5 * * * *":     poll,        // minutes divisible by 5
 	"0 9,12,18 * * *": checkpoint,  // list
+	"0-30/10 9 * * *": warmUp,      // 09:00, 09:10, 09:20, 09:30
 }
 
 for spec, action := range specs {
@@ -320,9 +321,11 @@ const (
 | 5-field cron | `30 9-17 * * 1-5` | minute (0-59) hour (0-23) day (1-31) month (1-12) weekday (0-6, 0 is Sunday) |
 | Descriptors | `@yearly` `@annually` `@monthly` `@weekly` `@daily` `@midnight` `@hourly` | Built-in shortcuts |
 | Fixed interval | `@every 30s` | Parsed by `time.ParseDuration`, minimum 30 seconds |
-| Field syntax | `*` `n` `n-m` `a,b,n-m` `*/n` | all, single, range, list, step |
+| Field syntax | `*` `n` `n-m` `n-m/s` `a,b,n-m/s` `*/n` | all, single, range, stepped range, list, step |
 
-`*/n` matches field values divisible by n; `n-m/s` is not supported.
+- `*/n` matches field values divisible by n: `*/10` in the day field means days 10, 20, and 30
+- `n-m/s` counts from n in steps of s: `1-31/10` in the day field means days 1, 11, 21, and 31
+- List items can be `n`, `n-m`, or `n-m/s`, such as `0-10/5,30`; `*/n` inside a list and `n/s` are not supported
 
 ***
 

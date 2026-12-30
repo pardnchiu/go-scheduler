@@ -1,6 +1,6 @@
 # go-scheduler - Architecture
 
-Last updated: 2026-10-07
+Last updated: 2026-12-30
 
 > Back to [README](../README.md)
 
@@ -70,7 +70,7 @@ graph TB
         Field --> All[* all]
         Field --> Step[*/n step]
         Field --> List[a,b list parseList]
-        Field --> Range[n-m range parseRange]
+        Field --> Range[n-m or n-m/s range parseRange]
         Field --> Value[n single]
         List --> Range
         Field --> Result[scheduleResult]

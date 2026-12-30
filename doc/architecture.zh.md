@@ -1,6 +1,6 @@
 # go-scheduler - 架構
 
-最後更新：2026-10-07
+最後更新：2026-12-30
 
 > 返回 [README](./README.zh.md)
 
@@ -70,7 +70,7 @@ graph TB
         Field --> All[* 全部]
         Field --> Step[*/n 步進]
         Field --> List[a,b 列表 parseList]
-        Field --> Range[n-m 範圍 parseRange]
+        Field --> Range[n-m 或 n-m/s 範圍 parseRange]
         Field --> Value[n 單值]
         List --> Range
         Field --> Result[scheduleResult]
