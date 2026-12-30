@@ -182,6 +182,19 @@ func parseField(field string, min, max int) (scheduleField, error) {
 }
 
 func parseRange(field string, min, max int) (scheduleField, error) {
+	step := 1
+	field, stepStr, hasStep := strings.Cut(field, "/")
+	if hasStep {
+		value, err := strconv.Atoi(stepStr)
+		if err != nil {
+			return scheduleField{}, fmt.Errorf("[Invalid] step: %w", err)
+		}
+		if value <= 0 {
+			return scheduleField{}, fmt.Errorf("[Invalid] step: must be greater than 0, got %d", value)
+		}
+		step = value
+	}
+
 	if strings.HasPrefix(field, "-") {
 		return scheduleField{}, fmt.Errorf("cannot start with %s", field)
 	}
@@ -219,7 +232,9 @@ func parseRange(field string, min, max int) (scheduleField, error) {
 
 	var values []int
 	for i := start; i <= end; i++ {
-		values = append(values, i)
+		if (i-start)%step == 0 {
+			values = append(values, i)
+		}
 	}
 
 	return scheduleField{Values: values}, nil
